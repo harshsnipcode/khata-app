@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
 import { getDaysInMonth, isOnOrBeforeToday, cumulativeDueSalary, calculateMonthSalary } from "../lib/salary";
+import { formatMoney } from "../lib/money";
 
 const PERMISSION_LABELS = {
   1: "View Entries & Send Reminders",
@@ -219,7 +220,7 @@ function EmployeeDetails() {
                 {employee.attendance_enabled && employee.salary_type === "daily" ? "Daily Salary" : "Monthly Salary"}
               </p>
               <p className="text-[var(--text-primary)] text-sm font-semibold">
-                {employee.attendance_enabled ? `₹${Number(employee.salary_amount).toLocaleString()}` : "—"}
+                {employee.attendance_enabled ? `₹${formatMoney(employee.salary_amount)}` : "—"}
               </p>
             </div>
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4">
@@ -230,7 +231,7 @@ function EmployeeDetails() {
             </div>
             <div className="bg-[var(--primary-light)] border border-[var(--primary)]/20 rounded-2xl p-4">
               <p className="text-[10px] text-[var(--text-muted)] font-bold uppercase tracking-wider mb-1">{adjustedDue < 0 ? "Advance" : "Total Due"}</p>
-              <p className="text-[var(--primary)] text-lg font-bold">₹{Math.max(0, Math.round(Math.abs(adjustedDue))).toLocaleString()}</p>
+              <p className="text-[var(--primary)] text-lg font-bold">₹{formatMoney(Math.max(0, Math.abs(adjustedDue)))}</p>
             </div>
           </div>
         </div>
@@ -325,13 +326,13 @@ function EmployeeDetails() {
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Total Salary</span>
                 <span className="text-sm font-bold text-[var(--text-primary)]">
                   ₹{employee.salary_type === "monthly"
-                    ? Math.round(Number(employee.salary_amount)).toLocaleString()
-                    : Math.round(salaryData.totalSalary).toLocaleString()}
+                    ? formatMoney(employee.salary_amount)
+                    : formatMoney(salaryData.totalSalary)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Payable Salary</span>
-                <span className="text-sm font-bold text-[var(--primary)]">₹{Math.round(salaryData.payableSalary).toLocaleString()}</span>
+                <span className="text-sm font-bold text-[var(--primary)]">₹{formatMoney(salaryData.payableSalary)}</span>
               </div>
               <div className="flex justify-between items-center py-2">
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Present</span>

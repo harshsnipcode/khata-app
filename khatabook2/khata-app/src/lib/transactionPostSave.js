@@ -2,6 +2,7 @@ import { offlineSupabase } from "./offline/offlineSupabase";
 import { moveCustomerToCollectionQueueEnd } from "./collectionQueue";
 import { loadSavedTemplate, fillTemplate } from "./reminderTemplate";
 import { getLedgerLink } from "./appUrl";
+import { formatMoney } from "./money";
 
 function openSmsComposer(phone, text) {
   if (typeof window === "undefined") return;
@@ -52,7 +53,7 @@ export async function runPostTransactionSaveTasks({
   const template = await loadTemplate();
   const text = renderTemplate(template, {
     customerName: customer.name,
-    balance: Math.abs(balance),
+    balance: formatMoney(Math.abs(balance)),
     balanceType: balance >= 0 ? "You Will Get" : "You Will Give",
     ledgerLink: buildLedgerLink(customerId),
     businessName: storage?.getItem("khata_business_name") || "Shiv Shankar Dairy",

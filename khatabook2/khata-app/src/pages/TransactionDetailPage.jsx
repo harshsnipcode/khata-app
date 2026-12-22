@@ -5,6 +5,7 @@ import { moveToRecycleBin } from "../lib/offline/db";
 import { requirePermission, can } from "../lib/permissions";
 import { loadCreatorLookup, resolveCreatorName } from "../lib/creatorName";
 import { loadTransactionRecyclePayload } from "../lib/transactionDeleteRecycle";
+import { formatMoney, roundMoney } from "../lib/money";
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-IN", {
@@ -146,7 +147,7 @@ function TransactionDetailPage() {
       });
       console.log("[RecycleBin] Full transaction being stored:", transactionToStore);
 
-      const entityName = `Transaction #${id} - ${customer?.name || "Unknown"} (₹${Math.round(fullTransaction.amount)})`;
+      const entityName = `Transaction #${id} - ${customer?.name || "Unknown"} (₹${formatMoney(fullTransaction.amount)})`;
 
       await moveToRecycleBin("transactions", String(id), entityName, transactionToStore, deletedBy);
 
@@ -174,7 +175,7 @@ function TransactionDetailPage() {
     const isGave = transaction.type === "gave";
     const typeLabel = isGave ? "You Gave" : "You Got";
     const itemsText = items.length > 0
-      ? items.map((item) => `  ${item.products?.name || "Product"} x${item.quantity}${item.products?.unit || "pcs"} — ₹${new Intl.NumberFormat("en-IN").format(Math.round(item.price * item.quantity))}`).join("\n")
+      ? items.map((item) => `  ${item.products?.name || "Product"} x${item.quantity}${item.products?.unit || "pcs"} - ₹${formatMoney(roundMoney(item.price * item.quantity))}`).join("\n")
       : "  Cash/Direct Entry";
 
     const message = `${businessName}
@@ -189,13 +190,13 @@ Items:
 ${itemsText}
 
 Amount:
-₹${new Intl.NumberFormat("en-IN").format(Math.round(transaction.amount))}
+₹${formatMoney(transaction.amount)}
 
 Type:
 ${typeLabel}
 
 Balance After Transaction:
-₹${new Intl.NumberFormat("en-IN").format(Math.abs(runningBalance || 0))} (${runningBalance >= 0 ? "You Will Get" : "You Will Give"})`;
+₹${formatMoney(Math.abs(runningBalance || 0))} (${runningBalance >= 0 ? "You Will Get" : "You Will Give"})`;
 
     const raw = (customer.phone || "").replace(/[^0-9]/g, "");
     const phone = raw.length === 10 ? `91${raw}` : raw;
@@ -285,7 +286,7 @@ Balance After Transaction:
               )}
             </div>
             <div className={`text-lg font-black ${isGave ? "text-[var(--danger)]" : "text-[var(--success)]"}`}>
-              ₹{new Intl.NumberFormat("en-IN").format(Math.round(transaction.amount))}
+              ₹{formatMoney(transaction.amount)}
             </div>
           </div>
           <div className="flex items-center justify-between mt-1">
@@ -295,7 +296,7 @@ Balance After Transaction:
             <div className={`text-[10px] font-black ${
               runningBalance > 0 ? "text-[var(--danger)]" : runningBalance < 0 ? "text-[var(--success)]" : "text-[var(--text-secondary)]"
             }`}>
-              ₹{new Intl.NumberFormat("en-IN").format(Math.abs(runningBalance || 0))}
+              ₹{formatMoney(Math.abs(runningBalance || 0))}
               <span className="text-[8px] text-[var(--text-secondary)] ml-1">
                 {runningBalance >= 0 ? "Get" : "Give"}
               </span>
@@ -339,11 +340,11 @@ Balance After Transaction:
                         {item.products?.name || "Product"}
                       </p>
                       <p className="text-[9px] text-[var(--text-muted)]">
-                        x{item.quantity}{item.products?.unit || "pcs"} @ ₹{new Intl.NumberFormat("en-IN").format(item.price)}
+                        x{item.quantity}{item.products?.unit || "pcs"} @ ₹{formatMoney(item.price)}
                       </p>
                     </div>
                     <p className="text-[11px] font-bold text-[var(--text-primary)]">
-                      ₹{new Intl.NumberFormat("en-IN").format(Math.round(item.price * item.quantity))}
+                      ₹{formatMoney(roundMoney(item.price * item.quantity))}
                     </p>
                   </div>
                 ))}

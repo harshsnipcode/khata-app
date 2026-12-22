@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
@@ -162,7 +163,7 @@ function CustomerForm() {
                           <div className="flex-1 min-w-0">
                             <p className="text-white text-sm font-semibold truncate">{product.name}</p>
                             <p className="text-[var(--text-muted)] text-[10px] font-medium">
-                              Default: <span className="text-emerald-400 font-bold">₹{new Intl.NumberFormat("en-IN").format(product.sale_price)}</span>
+                              Default: <span className="text-emerald-400 font-bold">₹{formatMoney(product.sale_price)}</span>
                             </p>
                           </div>
                           <div className="relative w-28 shrink-0">

@@ -11,6 +11,7 @@ import {
   saveReminderSessionSnapshot,
   clearReminderSessionSnapshot,
 } from "../lib/reminderSession";
+import { formatMoney } from "../lib/money";
 
 export default function ReminderPage() {
   const navigate = useNavigate();
@@ -126,7 +127,7 @@ export default function ReminderPage() {
     const template = await loadSavedTemplate();
     const text = fillTemplate(template, {
       customerName: customer.name,
-      balance: Math.round(Math.abs(bal)),
+      balance: formatMoney(Math.abs(bal)),
       balanceType: bal > 0 ? "You Will Get" : "Settled",
       ledgerLink: getLedgerLink(customer.id),
       businessName,
@@ -325,7 +326,7 @@ export default function ReminderPage() {
                 <p className="text-[var(--text-secondary)] text-[10px] font-bold uppercase tracking-wider">Current Customer</p>
                 <p className="text-lg font-black text-[var(--text-primary)]">{currentCustomer?.name}</p>
                 <p className="text-sm font-medium text-[var(--text-secondary)]">
-                  Balance: ₹{new Intl.NumberFormat("en-IN").format(Math.abs(balanceMap[currentCustomer?.id] ?? 0))}
+                  Balance: ₹{formatMoney(Math.abs(balanceMap[currentCustomer?.id] ?? 0))}
                   {" "}{(balanceMap[currentCustomer?.id] ?? 0) > 0 ? "(You Will Get)" : ""}
                 </p>
               </div>

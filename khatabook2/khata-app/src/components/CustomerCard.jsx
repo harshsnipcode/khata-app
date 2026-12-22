@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useNavigate } from "react-router-dom";
 
 function timeAgo(dateStr) {
@@ -24,7 +25,7 @@ function CustomerCard({ id, initial, name, time, balance, onClick, showTime = tr
 
   const hasBalance = balance !== undefined && balance !== null;
   const absBalance = hasBalance ? Math.abs(balance) : 0;
-  const formatted = new Intl.NumberFormat("en-IN").format(absBalance);
+  const formatted = formatMoney(absBalance);
 
   let amountColor = "#636e72";
   let labelColor = "#b2bec3";

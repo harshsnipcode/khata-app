@@ -84,7 +84,7 @@ test("post-save tasks execute collection update, customer touch, and SMS prepara
 
   assert.deepEqual(calls[0], ["queue", 7]);
   assert.equal(calls[1][0], "template");
-  assert.equal(calls[1][1].balance, 375);
+  assert.equal(calls[1][1].balance, "375");
   assert.equal(calls[1][1].balanceType, "You Will Get");
   assert.equal(calls[2][0], "sms");
   assert.equal(calls[2][1], "919999900000");

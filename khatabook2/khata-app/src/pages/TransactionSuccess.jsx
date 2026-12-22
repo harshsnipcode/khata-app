@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
 
 function TransactionSuccess() {
@@ -6,7 +7,7 @@ function TransactionSuccess() {
   const location = useLocation();
   const { amount = 0, type = "gave", itemCount = 0 } = location.state || {};
 
-  const formattedAmount = new Intl.NumberFormat("en-IN").format(amount);
+  const formattedAmount = formatMoney(amount);
   const actionColor = type === "got" ? "text-emerald-400" : "text-rose-400";
   const actionLabel = type === "got" ? "Received" : "Sold";
 

@@ -4,6 +4,7 @@ import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/off
 import { requirePermission } from "../lib/permissions";
 import { createGaveTransaction, updateGaveTransaction } from "../lib/transactionService";
 import { runPostTransactionSaveTasks } from "../lib/transactionPostSave";
+import { formatMoney, roundMoney } from "../lib/money";
 
 function getLocalDateInputValue(date = new Date()) {
   const year = date.getFullYear();
@@ -102,15 +103,15 @@ function TransactionEntry() {
 
   // Calculate total amount from selected products using effective price
   const calculatedAmount = useMemo(() => {
-    return Object.values(selectedProducts).reduce(
-      (sum, item) => sum + Math.round((customerPrices[item.product.id] ?? item.product.sale_price) * item.quantity),
+    return roundMoney(Object.values(selectedProducts).reduce(
+      (sum, item) => sum + (customerPrices[item.product.id] ?? item.product.sale_price) * item.quantity,
       0
-    );
+    ));
   }, [selectedProducts, customerPrices]);
 
   // Use manual amount if provided, otherwise use calculated amount
-  const finalAmount = manualAmount ? Number(manualAmount) : calculatedAmount;
-  const formattedAmount = new Intl.NumberFormat("en-IN").format(finalAmount);
+  const finalAmount = manualAmount ? roundMoney(Number(manualAmount)) : calculatedAmount;
+  const formattedAmount = formatMoney(finalAmount);
 
   // Filter products by search
   const filteredProducts = useMemo(() => {
@@ -312,7 +313,7 @@ function TransactionEntry() {
               <input
                 type="number"
                 min="0"
-                step="1"
+                step="any"
                 value={manualAmount}
                 onChange={(e) => setManualAmount(e.target.value)}
                 placeholder={calculatedAmount > 0 ? String(calculatedAmount) : "Amount"}
@@ -429,7 +430,7 @@ function TransactionEntry() {
                   const quantity = selected?.quantity || 0;
                   const effectivePrice = getEffectivePrice(product);
                   const isCustomPrice = customerPrices[product.id] !== undefined;
-                  const itemTotal = Math.round(effectivePrice * quantity);
+                  const itemTotal = roundMoney(effectivePrice * quantity);
 
                   return (
                     <div
@@ -446,7 +447,7 @@ function TransactionEntry() {
                           )}
                         </div>
                         <p className="text-[var(--text-secondary)] text-xs mt-1.5 font-medium">
-                          ₹{new Intl.NumberFormat("en-IN").format(effectivePrice)} × {quantity}{product.unit || "pcs"} = <span className="text-emerald-400 font-bold">₹{new Intl.NumberFormat("en-IN").format(itemTotal)}</span>
+                          ₹{formatMoney(effectivePrice)} × {quantity}{product.unit || "pcs"} = <span className="text-emerald-400 font-bold">₹{formatMoney(itemTotal)}</span>
                           
                         </p>
                         <p className={`text-[10px] uppercase font-bold tracking-wider mt-1 ${

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
 import { cumulativeDueSalary } from "../lib/salary";
+import { formatMoney } from "../lib/money";
 
 function SalaryPayment() {
   const { id } = useParams();
@@ -118,11 +119,11 @@ function SalaryPayment() {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4">
               <p className="text-[10px] text-[var(--text-muted)] font-bold uppercase tracking-wider mb-1">Salary Due</p>
-              <p className="text-[var(--text-primary)] text-lg font-bold">₹{Math.round(cumulativeDue).toLocaleString()}</p>
+              <p className="text-[var(--text-primary)] text-lg font-bold">₹{formatMoney(cumulativeDue)}</p>
             </div>
             <div className="bg-[var(--primary-light)] border border-[var(--primary)]/20 rounded-2xl p-4">
               <p className="text-[10px] text-[var(--text-muted)] font-bold uppercase tracking-wider mb-1">Remaining Due</p>
-              <p className="text-[var(--primary)] text-lg font-bold">₹{Math.max(0, Math.round(remainingDue)).toLocaleString()}</p>
+              <p className="text-[var(--primary)] text-lg font-bold">₹{formatMoney(Math.max(0, remainingDue))}</p>
             </div>
           </div>
         </div>

@@ -9,6 +9,7 @@ import { can } from "../lib/permissions";
 import { summarizeTransactions } from "../lib/customerBalance";
 import { getLedgerLink } from "../lib/appUrl";
 import { getCustomerLedgerNavigationState } from "../lib/customerLedgerNavigation";
+import { formatMoney } from "../lib/money";
 
 function getHomePath() {
   try {
@@ -290,7 +291,7 @@ function CustomerDetails() {
               <div className={`text-sm font-black ${
                 balance > 0 ? "text-[var(--danger)]" : balance < 0 ? "text-[var(--success)]" : "text-[var(--text-secondary)]"
               }`}>
-                ₹{new Intl.NumberFormat("en-IN").format(balanceAmount)}
+                ₹{formatMoney(balanceAmount)}
               </div>
             </div>
             <div className="text-[var(--text-secondary)] text-[8px] font-bold uppercase tracking-wider mt-0.5 text-right">
@@ -314,7 +315,7 @@ function CustomerDetails() {
                   const template = await loadSavedTemplate();
                   const text = fillTemplate(template, {
                     customerName: customer.name,
-                    balance: Math.round(balanceAmount),
+                    balance: formatMoney(balanceAmount),
                     balanceType: balanceLabel,
                     ledgerLink: getLedgerLink(id),
                     businessName: localStorage.getItem("khata_business_name") || "Shiv Shankar Dairy",
@@ -342,7 +343,7 @@ function CustomerDetails() {
                   const template = await loadSavedTemplate();
                   const text = fillTemplate(template, {
                     customerName: customer.name,
-                    balance: Math.round(balanceAmount),
+                    balance: formatMoney(balanceAmount),
                     balanceType: balanceLabel,
                     ledgerLink: getLedgerLink(id),
                     businessName: localStorage.getItem("khata_business_name") || "Shiv Shankar Dairy",
@@ -455,7 +456,7 @@ function CustomerDetails() {
                         <div className="text-center">
                           {isGave && (
                             <p className="text-sm font-bold text-[var(--danger)]">
-                              ₹{new Intl.NumberFormat("en-IN").format(txn.amount)}
+                              ₹{formatMoney(txn.amount)}
                             </p>
                           )}
                           {!isGave && (
@@ -465,7 +466,7 @@ function CustomerDetails() {
                         <div className="text-center">
                           {isGot && (
                             <p className="text-sm font-bold text-[var(--success)]">
-                              ₹{new Intl.NumberFormat("en-IN").format(txn.amount)}
+                              ₹{formatMoney(txn.amount)}
                             </p>
                           )}
                           {isGave && (
@@ -474,7 +475,7 @@ function CustomerDetails() {
                         </div>
                         <div className="text-right pr-2">
                           <p className="text-[10px] text-[var(--text-muted)] font-medium">
-                            ₹{new Intl.NumberFormat("en-IN").format(txn.balance)}
+                            ₹{formatMoney(txn.balance)}
                           </p>
                         </div>
                       </div>

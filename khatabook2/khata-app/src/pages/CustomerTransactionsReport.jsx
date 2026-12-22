@@ -7,6 +7,7 @@ import { getAll } from "../lib/offline/db";
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
 import { getSavedReportFilters, saveReportFilters, createDefaultCustomerTransactionsFilters } from "../lib/reportFilters";
+import { formatMoney } from "../lib/money";
 
 const REPORT_FILTERS_KEY = "customer-transactions-report-filters";
 const RESET_ON_RETURN_HOME_KEY = "customer-transactions-reset-on-home-return";
@@ -23,7 +24,7 @@ function getHomeRoute() {
 }
 
 function formatINR(n) {
-  return new Intl.NumberFormat("en-IN").format(Math.round(n));
+  return formatMoney(n);
 }
 
 function getDateStr(d) {

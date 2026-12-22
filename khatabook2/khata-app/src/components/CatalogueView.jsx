@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
 import { generateUUID } from "../lib/offline/db";
@@ -338,7 +339,7 @@ function CatalogueView({ isAdmin }) {
       <div className="grid grid-cols-2 gap-4" style={{ containerType: "inline-size" }}>
         <div className="card rounded-3xl p-6 shadow-md">
           <p className="text-[var(--text-secondary)] text-xs uppercase tracking-widest mb-2 font-bold">Total Stock Value</p>
-          <h2 className="text-[var(--text-primary)] font-black [font-size:clamp(0.875rem,7cqw,1.875rem)]">₹{new Intl.NumberFormat("en-IN").format(totals.totalValue)}</h2>
+          <h2 className="text-[var(--text-primary)] font-black [font-size:clamp(0.875rem,7cqw,1.875rem)]">₹{formatMoney(totals.totalValue)}</h2>
           {canViewReport && (
             <button onClick={() => navigate('/catalogue/reports')} className="mt-3 text-[var(--primary)] text-xs font-bold uppercase tracking-[0.2em] hover:text-[var(--primary-hover)] transition cursor-pointer">View Reports ›</button>
           )}

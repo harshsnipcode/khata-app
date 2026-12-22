@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
 import { cumulativeDueSalary, calculateMonthSalary, monthlyPayments } from "../lib/salary";
+import { formatMoney } from "../lib/money";
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -123,7 +124,7 @@ function EmployeeSalarySummary() {
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Monthly Salary</span>
                 <span className="text-sm font-bold text-[var(--text-primary)]">
-                  ₹{Number(employee.salary_amount).toLocaleString()}
+                  ₹{formatMoney(employee.salary_amount)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
@@ -144,20 +145,20 @@ function EmployeeSalarySummary() {
               </div>
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Salary Earned</span>
-                <span className="text-sm font-bold text-[var(--primary)]">₹{Math.round(monthSalary.payableSalary).toLocaleString()}</span>
+                <span className="text-sm font-bold text-[var(--primary)]">₹{formatMoney(monthSalary.payableSalary)}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Total Payments Made</span>
-                <span className="text-sm font-bold text-[var(--text-primary)]">₹{Math.round(totalPayments).toLocaleString()}</span>
+                <span className="text-sm font-bold text-[var(--text-primary)]">₹{formatMoney(totalPayments)}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-[var(--border)]">
                 <span className="text-sm text-[var(--text-secondary)] font-medium">Current Due</span>
-                <span className="text-sm font-bold text-[var(--primary)]">₹{Math.max(0, Math.round(currentDue)).toLocaleString()}</span>
+                <span className="text-sm font-bold text-[var(--primary)]">₹{formatMoney(Math.max(0, currentDue))}</span>
               </div>
               {currentDue < 0 && (
                 <div className="flex justify-between items-center py-2">
                   <span className="text-sm text-[var(--text-secondary)] font-medium">Remaining Balance</span>
-                  <span className="text-sm font-bold text-[#2d6a4f]">₹{Math.abs(Math.round(currentDue)).toLocaleString()}</span>
+                  <span className="text-sm font-bold text-[#2d6a4f]">₹{formatMoney(Math.abs(currentDue))}</span>
                 </div>
               )}
             </div>
@@ -223,7 +224,7 @@ function EmployeeSalarySummary() {
                       )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <p className="text-sm font-bold text-[var(--text-primary)]">₹{Math.round(Number(p.amount)).toLocaleString()}</p>
+                      <p className="text-sm font-bold text-[var(--text-primary)]">₹{formatMoney(p.amount)}</p>
                       <svg className="w-4 h-4 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M9 18l6-6-6-6" />
                       </svg>

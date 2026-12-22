@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
@@ -113,7 +114,7 @@ function ProductDetails() {
           </div>
            <div className="card rounded-2xl p-4 shadow-sm text-center">
             <p className="text-[var(--text-secondary)] text-[10px] uppercase font-black mb-1">Stock Value</p>
-            <p className="text-xl font-black">₹{new Intl.NumberFormat("en-IN").format(stats.stockValue)}</p>
+            <p className="text-xl font-black">₹{formatMoney(stats.stockValue)}</p>
           </div>
         </div>
 

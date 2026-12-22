@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
 import { calculateMonthSalary, cumulativeDueSalary } from "../lib/salary";
+import { formatMoney } from "../lib/money";
 import Header from "../components/Header";
 import Navbar from "../components/Navbar";
 import FloatingButton from "../components/FloatingButton";
@@ -152,7 +153,7 @@ function StaffDashboard() {
             ) : (
               <div>
                 <p className="text-[10px] text-[var(--text-muted)] font-bold uppercase tracking-wider mb-1">Total Due Salary</p>
-                <p className="text-[var(--primary)] text-3xl font-bold">₹{Math.round(totalDue).toLocaleString()}</p>
+                <p className="text-[var(--primary)] text-3xl font-bold">₹{formatMoney(totalDue)}</p>
                 <p className="text-[var(--text-muted)] text-xs font-medium mt-1">for {employees.length} staff</p>
               </div>
             )}
@@ -208,7 +209,7 @@ function StaffDashboard() {
                       <div className="flex items-center gap-3 mt-2">
                         <span className="text-xs text-[var(--text-secondary)] font-medium">
                           {emp.adjustedDue < 0 ? "Advance: " : "Due: "}
-                          <span className="font-bold text-[var(--primary)]">₹{Math.round(Math.abs(emp.adjustedDue || 0)).toLocaleString()}</span>
+                          <span className="font-bold text-[var(--primary)]">₹{formatMoney(Math.abs(emp.adjustedDue || 0))}</span>
                         </span>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] font-medium">
                           {emp.permissions_enabled ? PERMISSION_SHORT[emp.permission_level] || "Custom" : "Default"}

@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
@@ -111,7 +112,7 @@ function InventoryReport() {
           </div>
           <div className="card rounded-2xl p-5 shadow-md">
             <p className="text-[var(--text-secondary)] text-[10px] uppercase tracking-widest font-bold mb-1.5">Total Inventory Value</p>
-            <p className="text-2xl font-black text-[var(--primary)]">₹{new Intl.NumberFormat("en-IN").format(metrics.totalValue)}</p>
+            <p className="text-2xl font-black text-[var(--primary)]">₹{formatMoney(metrics.totalValue)}</p>
           </div>
           <div className="card rounded-2xl p-5 shadow-md">
             <p className="text-[var(--text-secondary)] text-[10px] uppercase tracking-widest font-bold mb-1.5">Low Stock Products</p>
@@ -203,7 +204,7 @@ function InventoryReport() {
                       <div className="mt-3 space-y-1.5">
                         <div className="flex items-center gap-2 text-sm">
                           <span className="text-[var(--text-secondary)] font-medium">Selling Price</span>
-                          <span className="font-bold text-[var(--text-primary)]">₹{new Intl.NumberFormat("en-IN").format(price)}</span>
+                          <span className="font-bold text-[var(--text-primary)]">₹{formatMoney(price)}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm">
                           <span className="text-[var(--text-secondary)] font-medium">Quantity</span>
@@ -212,11 +213,11 @@ function InventoryReport() {
                         <div className="pt-2 mt-2 border-t border-[var(--border)] flex items-center justify-between">
                           <span className="text-[var(--text-secondary)] text-sm font-medium">Total Value</span>
                           <span className="font-black text-[var(--primary)] text-lg">
-                            ₹{new Intl.NumberFormat("en-IN").format(value)}
+                            ₹{formatMoney(value)}
                           </span>
                         </div>
                         <p className="text-[10px] text-[var(--text-muted)] font-mono">
-                          ₹{new Intl.NumberFormat("en-IN").format(price)} × {qty} = ₹{new Intl.NumberFormat("en-IN").format(value)}
+                          ₹{formatMoney(price)} × {qty} = ₹{formatMoney(value)}
                         </p>
                       </div>
                     </div>
@@ -267,7 +268,7 @@ function InventoryReport() {
               return (
                 <div key={p.id} className="flex justify-between text-sm">
                   <span className="text-[var(--text-secondary)]">{p.name}</span>
-                  <span className="font-semibold text-[var(--text-primary)]">₹{new Intl.NumberFormat("en-IN").format(val)}</span>
+                  <span className="font-semibold text-[var(--text-primary)]">₹{formatMoney(val)}</span>
                 </div>
               );
             })}
@@ -276,7 +277,7 @@ function InventoryReport() {
           <div className="flex justify-between items-center">
             <span className="text-[var(--text-secondary)] font-bold uppercase tracking-wider text-sm">Grand Total</span>
             <span className="font-black text-[var(--primary)] text-2xl">
-              ₹{new Intl.NumberFormat("en-IN").format(metrics.totalValue)}
+              ₹{formatMoney(metrics.totalValue)}
             </span>
           </div>
         </div>

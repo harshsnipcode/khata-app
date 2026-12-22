@@ -5,6 +5,7 @@ import ReportTabs from "../components/ReportTabs";
 import { localDateKey } from "../lib/dateKey";
 import { calculateProfitMetrics } from "../lib/profitReport";
 import { getSavedReportFilters, saveReportFilters } from "../lib/reportFilters";
+import { formatMoney } from "../lib/money";
 
 const REPORT_FILTERS_KEY = "profit-report-filters";
 
@@ -13,7 +14,7 @@ function getDateStr(date = new Date()) {
 }
 
 function formatINR(value) {
-  return new Intl.NumberFormat("en-IN").format(Math.round(Number(value) || 0));
+  return formatMoney(value);
 }
 
 function formatProfitPercent(value) {

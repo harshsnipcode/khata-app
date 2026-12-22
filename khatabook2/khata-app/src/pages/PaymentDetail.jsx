@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
 import { moveToRecycleBin } from "../lib/offline/db";
+import { formatMoney } from "../lib/money";
 
 function formatPaymentDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-IN", {
@@ -107,7 +108,7 @@ function PaymentDetail() {
 
     try {
       const deletedBy = localStorage.getItem("khata_user") || "unknown";
-      const entityName = `Salary payment of ₹${Math.round(Number(payment.amount))} for ${employee?.username || "Employee"} (${formatPaymentDate(payment.payment_date)})`;
+      const entityName = `Salary payment of ₹${formatMoney(payment.amount)} for ${employee?.username || "Employee"} (${formatPaymentDate(payment.payment_date)})`;
 
       await moveToRecycleBin("salary_payments", String(payment.id), entityName, payment, deletedBy);
 
@@ -171,7 +172,7 @@ function PaymentDetail() {
         {/* Amount Card */}
         <div className="card rounded-3xl p-6 shadow-md">
           <p className="text-[10px] text-[var(--text-muted)] font-bold uppercase tracking-wider mb-1">Payment Amount</p>
-          <p className="text-[var(--primary)] text-3xl font-bold">₹{Math.round(Number(payment.amount)).toLocaleString()}</p>
+          <p className="text-[var(--primary)] text-3xl font-bold">₹{formatMoney(payment.amount)}</p>
         </div>
 
         {!editing ? (

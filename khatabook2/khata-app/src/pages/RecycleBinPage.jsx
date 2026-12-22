@@ -4,6 +4,7 @@ import { supabase } from "../lib/supabase";
 import { offlineSupabase } from "../lib/offline/offlineSupabase";
 import db, { getRecycleBin, restoreFromRecycleBin, permanentlyDeleteFromRecycleBin, cleanupRecycleBin } from "../lib/offline/db";
 import { permanentlyDeleteImportBatch, restoreImportBatch, getImportActor } from "../lib/importReversal";
+import { formatMoney } from "../lib/money";
 
 function getEntityIcon(type) {
   if (type === "excel_import") return "XLS";
@@ -455,7 +456,7 @@ function RecycleBinPage() {
 
                       {amount && (
                         <p className="text-[11px] font-bold text-[var(--danger)] mt-0.5">
-                          ₹{new Intl.NumberFormat("en-IN").format(Math.round(amount))}
+                          ₹{formatMoney(amount)}
                         </p>
                       )}
 

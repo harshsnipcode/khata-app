@@ -1,5 +1,6 @@
 import { offlineSupabase } from "./offline/offlineSupabase";
 import { supabase } from "./supabase";
+import { roundMoney } from "./money";
 
 /**
  * Persist a "You Gave" transaction through the same path used by manual entry.
@@ -22,11 +23,11 @@ export async function createGaveTransaction({
     price: Number(item.price),
   }));
 
-  const calculatedAmount = normalizedItems.reduce(
-    (sum, item) => sum + Math.round(item.quantity * item.price),
+  const calculatedAmount = roundMoney(normalizedItems.reduce(
+    (sum, item) => sum + item.quantity * item.price,
     0,
-  );
-  const transactionAmount = amount === undefined ? calculatedAmount : Number(amount);
+  ));
+  const transactionAmount = amount === undefined ? calculatedAmount : roundMoney(Number(amount));
   const transactionDescription = String(description ?? "").trim() || null;
   const activityAt = new Date().toISOString();
 
@@ -122,11 +123,11 @@ export async function updateGaveTransaction({
     price: Number(item.price),
   }));
 
-  const calculatedAmount = normalizedItems.reduce(
-    (sum, item) => sum + Math.round(item.quantity * item.price),
+  const calculatedAmount = roundMoney(normalizedItems.reduce(
+    (sum, item) => sum + item.quantity * item.price,
     0,
-  );
-  const transactionAmount = amount === undefined ? calculatedAmount : Number(amount);
+  ));
+  const transactionAmount = amount === undefined ? calculatedAmount : roundMoney(Number(amount));
   const transactionDescription = String(description ?? "").trim() || null;
   const activityAt = new Date().toISOString();
 

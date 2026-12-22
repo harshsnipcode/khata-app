@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { offlineSupabase, offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
@@ -326,7 +327,7 @@ function CustomerProfile() {
                     <div className="flex-1 min-w-0">
                       <p className="text-[var(--text-primary)] font-semibold text-sm truncate">{product.name}</p>
                       <p className="text-[var(--text-muted)] text-[10px] font-medium">
-                        Default: <span className="text-[var(--primary)] font-bold">₹{new Intl.NumberFormat("en-IN").format(product.sale_price)}</span>
+                        Default: <span className="text-[var(--primary)] font-bold">₹{formatMoney(product.sale_price)}</span>
                       </p>
                     </div>
                     <div className="relative w-28 shrink-0">
@@ -354,7 +355,7 @@ function CustomerProfile() {
                       ) : (
                         <span className="block w-full text-right text-[var(--text-primary)] font-bold text-xs py-2 pr-3">
                           {customVal !== undefined ? (
-                            <span className="text-[var(--primary)]">₹{new Intl.NumberFormat("en-IN").format(customVal)}</span>
+                            <span className="text-[var(--primary)]">₹{formatMoney(customVal)}</span>
                           ) : (
                             <span className="text-[var(--text-muted)] font-medium italic">Default</span>
                           )}

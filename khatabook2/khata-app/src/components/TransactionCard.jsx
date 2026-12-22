@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 function TransactionCard({ date, type, amount, balance, description }) {
   const isGot = type === "got";
   const label = isGot ? "Got" : "Gave";
@@ -26,7 +27,7 @@ function TransactionCard({ date, type, amount, balance, description }) {
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-xl font-bold" style={{ color: amountColor }}>
-            ₹{new Intl.NumberFormat("en-IN").format(amount)}
+            ₹{formatMoney(amount)}
           </p>
           <p className="text-sm mt-0.5" style={{ color: "#b2bec3" }}>
             {label} amount
@@ -40,7 +41,7 @@ function TransactionCard({ date, type, amount, balance, description }) {
         <div className="text-right">
           <p className="text-xs font-medium" style={{ color: "#636e72" }}>Balance</p>
           <p className="font-semibold" style={{ color: "#2d3436" }}>
-            ₹{new Intl.NumberFormat("en-IN").format(balance)}
+            ₹{formatMoney(balance)}
           </p>
         </div>
       </div>

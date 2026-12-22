@@ -1,5 +1,6 @@
+import { formatMoney } from "../lib/money";
 function SummaryCard({ youGive = 0, youGet = 0 }) {
-  const fmt = (v) => new Intl.NumberFormat("en-IN").format(v);
+  const fmt = (v) => formatMoney(v);
 
   return (
     <div

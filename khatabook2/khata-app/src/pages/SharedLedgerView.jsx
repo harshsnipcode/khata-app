@@ -1,3 +1,4 @@
+import { formatMoney } from "../lib/money";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { offlineSupabase as supabase } from "../lib/offline/offlineSupabase";
@@ -157,7 +158,7 @@ function SharedLedgerView() {
             <p className={`text-4xl font-black mt-1 ${
               balance > 0 ? "text-[var(--danger)]" : balance < 0 ? "text-[var(--success)]" : "text-[var(--text-secondary)]"
             }`}>
-              ₹{new Intl.NumberFormat("en-IN").format(balanceAmount)}
+              ₹{formatMoney(balanceAmount)}
             </p>
             <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-wider mt-1">
               {balance === 0 ? "Settled" : balanceLabel}
@@ -212,12 +213,12 @@ function SharedLedgerView() {
                       </div>
                       <div className="text-right shrink-0 ml-4">
                         <span className={`inline-block font-black text-sm ${isGot ? 'text-[var(--success)]' : 'text-[var(--danger)]'}`}>
-                          {isGot ? "+" : "-"}₹{new Intl.NumberFormat("en-IN").format(txn.amount)}
+                          {isGot ? "+" : "-"}₹{formatMoney(txn.amount)}
                         </span>
                       </div>
                       <div className="text-right shrink-0">
                         <span className="inline-block font-black text-xs text-[var(--text-secondary)]">
-                          {txn.balance > 0 ? "bal " : txn.balance < 0 ? "adv " : ""}₹{new Intl.NumberFormat("en-IN").format(Math.abs(txn.balance))}
+                          {txn.balance > 0 ? "bal " : txn.balance < 0 ? "adv " : ""}₹{formatMoney(Math.abs(txn.balance))}
                         </span>
                       </div>
                     </div>
